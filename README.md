@@ -2,11 +2,11 @@
 
 [![Quality checks](https://github.com/ahmedrezgui/industrial-visual-inspection/actions/workflows/ci.yml/badge.svg)](https://github.com/ahmedrezgui/industrial-visual-inspection/actions/workflows/ci.yml)
 
-**Axial** is a visual inspection workspace for reviewing product images. The engineering goal is to flag unusual parts and locate surface defects, including defects with few labeled examples.
+**Axial** is a computer vision project for detecting unusual industrial products and locating defects using defect-free training images. It includes a CPU anomaly detector, a reproducible MVTec AD pipeline and a React image viewer with live API health.
 
-**Current scope** — Local image preview, live API health and a reproducible MVTec AD data pipeline. No model is connected. The workspace makes no pass/fail decisions.
+**Offline baseline** — A spatial RGB reference detected 51 of 63 defective bottles but only 2 of 57 defective grids. Both grid alarms missed the annotated regions. [Read the evaluation and error analysis](docs/baseline.md).
 
-The [dataset guide](docs/dataset.md) covers the verified bottle and grid subset, split policy and training-only analysis. The audit checked 634 images and 120 masks. These counts describe data coverage, not prediction accuracy.
+The CLI runs inference and generates heatmaps, masks and overlays. The dashboard currently provides local previews and service status only.
 
 ![Axial inspection workspace showing the image viewer, empty inspection results and a live API connection](docs/workspace.png)
 
@@ -41,6 +41,11 @@ flowchart LR
     ui -->|GET /api/v1/health| proxy[Vite proxy]
     proxy --> api[FastAPI + Pydantic]
     api -->|Status, version, environment| ui
+    data[MVTec AD] --> audit[Data audit and split manifest]
+    audit -->|Normal training and validation| model[Category reference and thresholds]
+    model --> score[Offline scoring]
+    audit -->|Official test split| score
+    score --> results[Metrics and localization panels]
 ```
 
 The [Python package](src/industrial_inspection/) validates configuration at startup. The [dashboard](dashboard/src/) checks the response shape before displaying the API status. The development and preview servers forward `/api` to the local service, keeping browser requests on one origin.
@@ -53,12 +58,23 @@ After [downloading and extracting MVTec AD](docs/dataset.md), run the audit from
 
 ```sh
 uv run --locked inspect-data
+uv run --locked inspect-baseline fit --output artifacts/spatial-v1
+uv run --locked inspect-baseline evaluate --models artifacts/spatial-v1 --output reports/generated/spatial-v1
 ```
 
 The audit checks image and mask integrity, detects exact pixel duplicates across splits and writes a local JSON manifest. The [exploration notebook](notebooks/mvtec_eda.ipynb) examines normal training images only. The API and dashboard run independently of these files.
 
+## MVTec AD test results
+
+| Category | Image AUROC | Image AP | Recall | Pixel AUROC | Pixel AP |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Bottle | 0.9762 | 0.9925 | 0.8095 | 0.9031 | 0.5155 |
+| Grid | 0.7009 | 0.8712 | 0.0351 | 0.6389 | 0.0109 |
+
+Each model learned a per-pixel reference from normal training images. Thresholds came from a separate normal holdout. The test set contains 161 images across two categories. Pixel metrics use 256 × 256 maps. See [single-image inference and run conditions](docs/baseline.md) and [recorded results](docs/results/spatial-rgb-v1.json).
+
 ## Limitations
 
-The service only reports process health. It has no inference or image storage endpoints. There is no inspection history, benchmark evaluation or production deployment. A UI preview cannot establish product quality.
+The detector assumes consistent alignment and performs poorly on variable textures. It is unsuitable for automated product acceptance. The service has no inference or storage endpoints. Inspection history and production deployment are unavailable.
 
 The dashboard uses [Inter](https://rsms.me/inter/) via Fontsource and [Lucide](https://lucide.dev/) icons.
