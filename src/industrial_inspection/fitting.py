@@ -9,9 +9,10 @@ from zipfile import BadZipFile
 import numpy as np
 from pydantic import BaseModel, ConfigDict, Field
 
-from industrial_inspection.baseline import BaselineConfig, Reference, Thresholds, calibrate
+from industrial_inspection.baseline import BaselineConfig, Reference
 from industrial_inspection.experiment import AuditedDataset, runtime
 from industrial_inspection.mvtec import Category, DatasetConfig
+from industrial_inspection.scoring import Thresholds, calibrate
 
 
 class Metadata(BaseModel):

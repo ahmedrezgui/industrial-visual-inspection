@@ -4,7 +4,7 @@ import numpy as np
 from numpy.typing import NDArray
 from PIL import Image, ImageDraw, ImageFont
 
-from industrial_inspection.baseline import FloatArray, Scores, Thresholds
+from industrial_inspection.scoring import FloatArray, Scores, Thresholds
 
 # Dark blue through cyan to orange and yellow.
 _PALETTE = np.array([[8, 20, 43], [27, 74, 147], [37, 198, 208], [249, 93, 44], [255, 235, 115]])

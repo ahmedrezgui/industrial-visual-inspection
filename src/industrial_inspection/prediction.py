@@ -6,9 +6,9 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-from industrial_inspection.baseline import Scores
 from industrial_inspection.fitting import Model
 from industrial_inspection.imaging import read_rgb, resize_rgb
+from industrial_inspection.scoring import Scores
 from industrial_inspection.visualization import comparison
 
 

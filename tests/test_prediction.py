@@ -4,8 +4,8 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-from industrial_inspection.baseline import Scores, Thresholds
 from industrial_inspection.cli import main
+from industrial_inspection.scoring import Scores, Thresholds
 from industrial_inspection.visualization import comparison
 
 

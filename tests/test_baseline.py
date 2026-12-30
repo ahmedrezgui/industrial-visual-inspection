@@ -5,7 +5,8 @@ import numpy as np
 import pytest
 from pydantic import ValidationError
 
-from industrial_inspection.baseline import BaselineConfig, Reference, Scores, calibrate
+from industrial_inspection.baseline import BaselineConfig, Reference
+from industrial_inspection.scoring import Scores, calibrate
 
 
 def config(**changes: object) -> BaselineConfig:
