@@ -1,0 +1,21 @@
+repos:
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: Lint Python
+        entry: ruff check
+        language: python
+        additional_dependencies: [ruff==0.17.8]
+        types: [python]
+      - id: ruff-format
+        name: Check Python formatting
+        entry: ruff format --check
+        language: python
+        additional_dependencies: [ruff==0.17.8]
+        types: [python]
+      - id: dashboard-lint
+        name: Lint dashboard
+        entry: npm --prefix dashboard run lint
+        language: system
+        files: ^dashboard/.*\.(js|ts|tsx)$
+        pass_filenames: false
