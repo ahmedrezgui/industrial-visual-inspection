@@ -4,6 +4,9 @@ import {
   ScanSearch, ShieldCheck, Trash2, Upload,
 } from 'lucide-react'
 
+import { Inspection, Layers } from './Inspection'
+import type { Result } from './prediction'
+
 type Preview = {
   file: File
   url: string
@@ -45,7 +48,7 @@ function Results() {
         </div>
         <h3 className="font-semibold">No results available</h3>
         <p className="mt-2 max-w-64 text-sm leading-relaxed text-muted">
-          No detection model is connected. Images can only be previewed.
+          Choose a product image, then select a matching detector to inspect it.
         </p>
       </div>
     </section>
@@ -53,6 +56,12 @@ function Results() {
 }
 
 export function Workspace() {
+  const [result, setResult] = useState<Result | null>(null)
+  const [view, setView] = useState<'original' | 'overlay' | 'heatmap' | 'mask'>('original')
+  function update(value: Result | null) {
+    setResult(value)
+    setView(value ? 'overlay' : 'original')
+  }
   const [image, setImage] = useState<Preview | null>(null)
   const [error, setError] = useState('')
   const [grid, setGrid] = useState(true)
@@ -80,6 +89,7 @@ export function Workspace() {
     if (!['image/png', 'image/jpeg'].includes(file.type)) return setError('Choose a PNG or JPEG image.')
     if (file.size > 10 * 1024 * 1024) return setError('Choose an image up to 10 MB.')
     setError('')
+    update(null)
     setImage({ file, url: URL.createObjectURL(file) })
   }
 
@@ -94,7 +104,7 @@ export function Workspace() {
           <div className="flex gap-1">
             {image && (
               <button className="tool" title="Remove image" aria-label="Remove image"
-                onClick={() => { setImage(null); setError('') }}>
+                onClick={() => { setImage(null); update(null); setError('') }}>
                 <Trash2 size={17} />
               </button>
             )}
@@ -117,6 +127,7 @@ export function Workspace() {
             )}
           </div>
         </div>
+        {result && <Layers result={result} view={view} change={setView} />}
         <input type="file" hidden accept="image/jpeg,image/png" ref={picker} aria-label="Product image"
           onChange={({ target }) => {
             if (target.files?.length) select(target.files)
@@ -132,7 +143,9 @@ export function Workspace() {
             setDragging(false)
             select(event.dataTransfer.files)
           }}>
-          {image ? (
+          {result && view !== 'original' ? (
+            <img className="absolute inset-0 size-full object-contain" alt={view} src={result[view]} />
+          ) : image ? (
             <>
               {!image.dimensions && <p role="status">Loading preview…</p>}
               <img key={image.url} className="absolute inset-0 size-full object-contain"
@@ -159,7 +172,7 @@ export function Workspace() {
         </div>
         {error && <p role="alert" className="bg-red-50 px-5 py-3 text-sm text-red-800">{error}</p>}
         <div className="flex min-h-12 items-center justify-between gap-2 px-5 text-xs text-muted sm:text-[13px]">
-          <span className="flex items-center gap-2"><ShieldCheck size={16} /> Images stay in your browser</span>
+          <span className="flex items-center gap-2"><ShieldCheck size={16} /> Sent only on inspection</span>
           {image && (
             <button className="py-2 font-semibold text-brand hover:underline" onClick={() => picker.current?.click()}>
               Replace image
@@ -169,7 +182,7 @@ export function Workspace() {
       </section>
       <div className="grid min-w-0 gap-6 sm:grid-cols-2 lg:grid-cols-1 lg:grid-rows-[auto_1fr]">
         <ImageDetails image={image} />
-        <Results />
+        {image?.dimensions ? <Inspection key={image.url} file={image.file} result={result} update={update} /> : <Results />}
       </div>
     </div>
   )

@@ -23,7 +23,7 @@ export default function App() {
       </header>
       <main className="shell py-6 lg:py-7 [@media(min-height:820px)]:py-10" id="inspection">
         <h1 className="text-3xl font-semibold tracking-tight">Inspection workspace</h1>
-        <p className="mt-2 mb-5 text-[15px] text-muted [@media(min-height:820px)]:mb-7">Preview a product image and review its file details.</p>
+        <p className="mt-2 mb-5 text-[15px] text-muted [@media(min-height:820px)]:mb-7">Choose a product image and inspect it with a matching detector.</p>
         <Workspace />
       </main>
     </>
