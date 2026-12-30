@@ -1,0 +1,6 @@
+size = 256
+std_floor = 0.04
+window = 9
+top_fraction = 0.005
+image_quantile = 0.95
+pixel_quantile = 0.999
