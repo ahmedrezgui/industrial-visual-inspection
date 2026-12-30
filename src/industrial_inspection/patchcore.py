@@ -2,6 +2,7 @@
 
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Self
 
 import numpy as np
@@ -107,3 +108,16 @@ class PatchCore:
         upsampled = Image.fromarray(grid).resize((size, size), Image.Resampling.BILINEAR)
         heatmap = gaussian_filter(np.asarray(upsampled), sigma=self.config.smoothing_sigma)
         return aggregate(heatmap, self.config)
+
+
+def load_extractor(path: Path) -> Extractor:
+    try:
+        import torch
+        from threadpoolctl import threadpool_limits
+
+        from industrial_inspection.features import ResNet18Patches
+    except ImportError as exc:
+        raise ValueError("Install the patchcore extra") from exc
+    torch.set_num_threads(2)
+    threadpool_limits(limits=2, user_api="blas")
+    return ResNet18Patches.load(path)

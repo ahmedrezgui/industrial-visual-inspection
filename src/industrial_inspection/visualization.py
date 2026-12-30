@@ -16,6 +16,17 @@ def _colorize(values: FloatArray, limit: float) -> Image.Image:
     return Image.fromarray(np.stack(channels, axis=-1).astype(np.uint8))
 
 
+def localization(
+    rgb: FloatArray, scores: Scores, thresholds: Thresholds
+) -> tuple[Image.Image, Image.Image, Image.Image, Image.Image]:
+    original = Image.fromarray(np.rint(rgb * 255).astype(np.uint8))
+    prediction = Image.fromarray(thresholds.mask(scores)).convert("L")
+    limit = 2 * thresholds.pixel if thresholds.pixel > 0 else 1.0
+    heat = _colorize(scores.heatmap, limit)
+    overlay = Image.composite(Image.blend(original, heat, 0.65), original, prediction)
+    return original, heat, prediction, overlay
+
+
 def comparison(
     rgb: FloatArray,
     scores: Scores,
@@ -24,11 +35,8 @@ def comparison(
     truth: NDArray[np.bool_] | None = None,
 ) -> Image.Image:
     """Show model-resolution evidence, with no implied annotation on unlabeled inputs."""
-    original = Image.fromarray(np.rint(rgb * 255).astype(np.uint8))
-    prediction = Image.fromarray(thresholds.mask(scores)).convert("L")
+    original, heat, prediction, overlay = localization(rgb, scores, thresholds)
     limit = 2 * thresholds.pixel if thresholds.pixel > 0 else 1.0
-    heat = _colorize(scores.heatmap, limit)
-    overlay = Image.composite(Image.blend(original, heat, 0.65), original, prediction)
     panels = [("Input", original)]
     if truth is not None:
         panels.append(("Ground truth", Image.fromarray(truth)))

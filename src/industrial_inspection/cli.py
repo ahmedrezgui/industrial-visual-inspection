@@ -6,6 +6,7 @@ from pathlib import Path
 
 from industrial_inspection.experiment import AuditedDataset
 from industrial_inspection.fitting import Model, fit_all
+from industrial_inspection.patchcore import load_extractor
 from industrial_inspection.prediction import predict_file
 
 
@@ -15,19 +16,6 @@ def main(argv: list[str] | None = None) -> None:
 
 def patch_main(argv: list[str] | None = None) -> None:
     _run(argv, True)
-
-
-def load_extractor(path: Path):
-    try:
-        import torch
-        from threadpoolctl import threadpool_limits
-
-        from industrial_inspection.features import ResNet18Patches
-    except ImportError as exc:
-        raise ValueError("Install the patchcore extra") from exc
-    torch.set_num_threads(2)
-    threadpool_limits(limits=2, user_api="blas")
-    return ResNet18Patches.load(path)
 
 
 def _run(argv: list[str] | None, advanced: bool) -> None:
