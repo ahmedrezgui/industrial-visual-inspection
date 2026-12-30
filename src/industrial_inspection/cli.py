@@ -13,8 +13,14 @@ def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     train = commands.add_parser("fit", help="Fit on training images and calibrate on validation")
-    train.add_argument("--root", type=Path, default=os.getenv("MVTEC_ROOT", "data/mvtec_ad"))
-    train.add_argument("--manifest", type=Path, default=Path("reports/generated/manifest.json"))
+    test = commands.add_parser("evaluate", help="Score the test split with frozen artifacts")
+    for command in (train, test):
+        command.add_argument("--root", type=Path, default=os.getenv("MVTEC_ROOT", "data/mvtec_ad"))
+        command.add_argument(
+            "--manifest", type=Path, default=Path("reports/generated/manifest.json")
+        )
+    test.add_argument("--models", type=Path, required=True)
+    test.add_argument("--output", type=Path, required=True, help="New report directory")
     train.add_argument("--config", type=Path, default=Path("configs/baseline.toml"))
     train.add_argument("--output", type=Path, required=True, help="New model directory")
     predict = commands.add_parser("predict", help="Score one unlabeled PNG")
@@ -25,6 +31,10 @@ def main(argv: list[str] | None = None) -> None:
     try:
         if args.command == "predict":
             predict_file(Model.load(args.model), args.image, args.output)
+        elif args.command == "evaluate":
+            from industrial_inspection.evaluation import evaluate
+
+            evaluate(AuditedDataset(args.root, args.manifest), args.models, args.output)
         else:
             fit_all(AuditedDataset(args.root, args.manifest), args.config, args.output)
     except (OSError, ValueError) as exc:

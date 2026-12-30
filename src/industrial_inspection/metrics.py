@@ -19,11 +19,11 @@ def binary_metrics(
     truth = labels.ravel()
     values = scores.ravel()
     decisions = predicted.ravel()
-    positives = np.count_nonzero(truth)
+    positives = int(np.count_nonzero(truth))
     if positives == 0 or positives == truth.size:
         raise ValueError("Ranking metrics require both positive and negative examples")
-    tp = np.count_nonzero(truth & decisions)
-    fp = np.count_nonzero(decisions) - tp
+    tp = int(np.count_nonzero(truth & decisions))
+    fp = int(np.count_nonzero(decisions)) - tp
     fn = positives - tp
     tn = truth.size - positives - fp
     return {
