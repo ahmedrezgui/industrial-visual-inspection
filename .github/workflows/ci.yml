@@ -22,6 +22,7 @@ jobs:
       - run: uv run --locked ruff check .
       - run: uv run --locked ruff format --check .
       - run: uv run --locked pytest
+      - run: uv run --locked --extra patchcore pytest tests/test_features.py
       - run: uv build --wheel
 
   dashboard:
