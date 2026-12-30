@@ -14,7 +14,7 @@ from industrial_inspection.cli import main
 def inspector(dataset: Path, manifest: Path, tmp_path: Path):
     folder = tmp_path / "models"
     main(["fit", "--root", str(dataset), "--manifest", str(manifest), "--output", str(folder)])
-    with TestClient(create_app(Settings(models_dir=folder))) as client:
+    with TestClient(create_app(Settings(models_dir=folder, database=None))) as client:
         (folder / "part.npz").unlink()
         yield client
 
@@ -39,7 +39,7 @@ def test_catalog_and_prediction(inspector: TestClient, dataset: Path) -> None:
 
 
 def test_unavailable() -> None:
-    with TestClient(create_app(Settings(models_dir=None))) as client:
+    with TestClient(create_app(Settings(models_dir=None, database=None))) as client:
         assert client.get("/api/v1/models").json() == []
         assert client.post(url).status_code == 503
 
