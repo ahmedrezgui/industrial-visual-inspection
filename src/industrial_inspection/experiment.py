@@ -77,7 +77,7 @@ def runtime() -> dict[str, str]:
         "cpu": platform.processor() or platform.machine(),
         "device": "cpu",
     }
-    for package in ("industrial-inspection", "numpy", "pillow", "scipy"):
+    for package in ("industrial-inspection", "numpy", "pillow", "scipy", "scikit-learn"):
         info[package] = version(package)
     try:
         revision = subprocess.check_output(
