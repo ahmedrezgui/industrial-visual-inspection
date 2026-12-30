@@ -75,6 +75,8 @@ The audit checks image and mask integrity, detects exact pixel duplicates across
 
 The [spatial reference](docs/baseline.md) and [PatchCore variant](docs/patchcore.md) use the same normal training split, normal calibration holdout and 161 test images. Pixel metrics use 256 × 256 maps. Review the recorded [baseline](docs/results/spatial-rgb-v1.json) and [PatchCore](docs/results/patchcore-r18-v1.json) reports.
 
+See the [CPU benchmarking protocol](docs/performance.md) and [Docker Compose setup](docs/deployment.md).
+
 ## Limitations
 
 Grid misses and false positives make this prototype unsuitable for automated product acceptance. The dashboard shows saved metadata and model alarms. Confirmation of actual defects requires independent review.

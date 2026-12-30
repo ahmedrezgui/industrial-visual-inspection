@@ -1,0 +1,124 @@
+[
+  {
+    "category": "bottle",
+    "manifest_sha256": "275f463784fa64be25fba4a98c385c9383385d18b8d8c4a0e5b73dff9da0ccde",
+    "runtime": {
+      "python": "3.12.8",
+      "os": "Windows 11",
+      "cpu": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+      "device": "cpu",
+      "industrial-inspection": "0.1.0",
+      "numpy": "2.6.0",
+      "pillow": "13.0.0",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.10.0",
+      "torch": "2.10.0+cpu",
+      "torchvision": "0.25.0+cpu",
+      "threads": "2",
+      "git": "b8cdab9516f8a1815054bd67cb99767416ccbf7e"
+    },
+    "validation_images": 42,
+    "rounds": 3,
+    "warmup": 5,
+    "size": 256,
+    "combined_sampled_rss_bytes": 432840704,
+    "artifacts": {
+      "rgb": {
+        "bytes": 597321,
+        "sha256": "6613511015895dce07d239b64ef0bccf689e3d988d931d7bbeb424c56da50127"
+      },
+      "patch": {
+        "bytes": 2480125,
+        "sha256": "d66b2910086aedd16223e48923a7526987728fcf5d2da0d43f630bc1a581d754"
+      },
+      "weights": {
+        "bytes": 46830571,
+        "sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec"
+      }
+    },
+    "score_only": {
+      "rgb": {
+        "median_ms": 1.9447,
+        "p95_ms": 2.914075,
+        "images_s": 481.4627296261977
+      },
+      "patch": {
+        "median_ms": 78.75675000000001,
+        "p95_ms": 116.04265,
+        "images_s": 12.27589991528947
+      },
+      "channels_last": {
+        "median_ms": 68.7187,
+        "p95_ms": 100.70479999999999,
+        "images_s": 14.068347470943225
+      }
+    },
+    "equivalence": {
+      "score_error": 4.534859482929754e-07,
+      "map_error": 9.130127727985382e-05,
+      "mask_changes": 1,
+      "decision_changes": 0
+    }
+  },
+  {
+    "category": "grid",
+    "manifest_sha256": "275f463784fa64be25fba4a98c385c9383385d18b8d8c4a0e5b73dff9da0ccde",
+    "runtime": {
+      "python": "3.12.8",
+      "os": "Windows 11",
+      "cpu": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+      "device": "cpu",
+      "industrial-inspection": "0.1.0",
+      "numpy": "2.6.0",
+      "pillow": "13.0.0",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.10.0",
+      "torch": "2.10.0+cpu",
+      "torchvision": "0.25.0+cpu",
+      "threads": "2",
+      "git": "b8cdab9516f8a1815054bd67cb99767416ccbf7e"
+    },
+    "validation_images": 53,
+    "rounds": 3,
+    "warmup": 5,
+    "size": 256,
+    "combined_sampled_rss_bytes": 445251584,
+    "artifacts": {
+      "rgb": {
+        "bytes": 407565,
+        "sha256": "6e078d9ec4fec7290de8c66cdf6f62afcee47a6053677ec4281efb4ffd49d01a"
+      },
+      "patch": {
+        "bytes": 2360921,
+        "sha256": "9e238dd04f60a0409c852b5baf4d5a863dbf81af54afb5fe16c2f6735bb87754"
+      },
+      "weights": {
+        "bytes": 46830571,
+        "sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec"
+      }
+    },
+    "score_only": {
+      "rgb": {
+        "median_ms": 1.8957,
+        "p95_ms": 2.817999999999999,
+        "images_s": 478.567692045603
+      },
+      "patch": {
+        "median_ms": 78.7103,
+        "p95_ms": 117.8584,
+        "images_s": 12.140878446922335
+      },
+      "channels_last": {
+        "median_ms": 64.3993,
+        "p95_ms": 102.20495999999999,
+        "images_s": 14.62406899175874
+      }
+    },
+    "equivalence": {
+      "score_error": 3.524488065287379e-07,
+      "map_error": 2.562999725341797e-06,
+      "mask_changes": 0,
+      "decision_changes": 0
+    }
+  }
+]
