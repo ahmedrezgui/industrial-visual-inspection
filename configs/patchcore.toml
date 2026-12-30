@@ -1,0 +1,9 @@
+size = 256
+top_fraction = 0.005
+image_quantile = 0.95
+pixel_quantile = 0.999
+seed = 42
+candidates_per_image = 128
+bank_size = 2048
+projection_dim = 64
+smoothing_sigma = 4.0

@@ -13,7 +13,6 @@ from torchvision.models import resnet18
 from torchvision.models.resnet import ResNet
 
 WEIGHTS_SHA256 = "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec"
-CHANNELS = 128 + 256
 
 
 class ResNet18Patches:
