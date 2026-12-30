@@ -24,7 +24,7 @@ The default service returns HTTP 200 with `Cache-Control: no-store`. The version
 
 Unknown routes and unsupported methods return HTTP 404 and 405 respectively with a numeric `status` and string `message`. For example, a request to `/api/v1/missing` returns `{"status":404,"message":"Not Found"}`.
 
-The dashboard polls every 30 seconds and times out after 5 seconds. To verify recovery, stop the API, open the service status menu and select **Check again**. Restart the API and retry. If the direct health URL works but the dashboard still reports an error, check the proxy target in `dashboard/vite.config.ts`. The API must be reachable on the same host at port 8000.
+The dashboard polls every 30 seconds and times out after 5 seconds. To verify recovery, stop the API, open the service status menu and select **Check again**. Restart the API and retry. If the direct health URL works but the dashboard still reports an error, check the proxy target in `dashboard/vite.config.ts`. By default Vite targets localhost on port 8000. Set `API_URL` before starting Vite to change the target.
 
 ## Checks
 
@@ -43,4 +43,4 @@ npm --prefix dashboard run build
 
 Install the Git hook with `uv run --locked pre-commit install`. Run it on the whole repository with `uv run --locked pre-commit run --all-files`. Its first run installs an isolated Ruff environment. The dashboard hook uses the local npm installation.
 
-[GitHub Actions](../.github/workflows/ci.yml) runs separate Python and dashboard jobs on pushes and pull requests. Backend tests exercise the app in process, and frontend tests use simulated HTTP responses and small file fixtures. To check the compiled UI against a running API, run `npm --prefix dashboard run preview -- --host 127.0.0.1` after the build and visit [the local preview](http://127.0.0.1:4173). Vite preview is for local verification.
+[GitHub Actions](../.github/workflows/ci.yml) runs separate Python and dashboard jobs on pushes and pull requests. The dashboard job also builds Docker Compose and runs the synthetic workflow in Chrome. Backend tests exercise the app in process, and frontend tests use simulated HTTP responses and small file fixtures. To check the compiled UI against a running API, run `npm --prefix dashboard run preview -- --host 127.0.0.1` after the build and visit [the local preview](http://127.0.0.1:4173). Vite preview is for local verification.
