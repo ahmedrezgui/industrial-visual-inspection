@@ -1,0 +1,60 @@
+"""Decode paired PNGs at source resolution and prepare aligned model inputs."""
+
+from io import BytesIO
+from pathlib import Path
+
+import numpy as np
+from numpy.typing import NDArray
+from PIL import Image
+
+from industrial_inspection.mvtec import Sample
+
+
+def _read_png(path: Path) -> Image.Image:
+    try:
+        contents = path.read_bytes()
+        with Image.open(BytesIO(contents), formats=["PNG"]) as image:
+            image.verify()
+        # Pillow requires reopening after verification. Force a full pixel decode here.
+        with Image.open(BytesIO(contents), formats=["PNG"]) as image:
+            if image.is_animated:
+                raise ValueError(f"Expected a single frame: {path}")
+            return image.copy()
+    except (OSError, SyntaxError, Image.DecompressionBombError) as exc:
+        raise ValueError(f"Cannot read PNG {path}: {exc}") from exc
+
+
+def load_sample(sample: Sample) -> tuple[NDArray[np.uint8], NDArray[np.bool_]]:
+    """Return RGB uint8 (H, W, 3) and a boolean (H, W) mask at original resolution."""
+    image = _read_png(sample.image)
+    if image.mode not in {"RGB", "L"}:
+        raise ValueError(f"Unsupported image mode {image.mode}: {sample.image}")
+    rgb = np.asarray(image.convert("RGB"))
+    if sample.anomalous != (sample.mask is not None):
+        raise ValueError(f"Inconsistent label and mask: {sample.image}")
+    if sample.mask is None:
+        return rgb, np.zeros(rgb.shape[:2], dtype=bool)
+
+    annotation = _read_png(sample.mask)
+    if annotation.size != image.size:
+        raise ValueError(f"Mask dimensions differ from {sample.image}: {sample.mask}")
+    if annotation.mode not in {"1", "L"}:
+        raise ValueError(f"Expected a grayscale mask: {sample.mask}")
+    values = np.asarray(annotation.convert("L"))
+    if not np.all((values == 0) | (values == 255)):
+        raise ValueError(f"Expected binary mask values 0 and 255: {sample.mask}")
+    mask = values > 0
+    if not mask.any():
+        raise ValueError(f"Empty defect mask: {sample.mask}")
+    return rgb, mask
+
+
+def prepare_sample(sample: Sample, size: int) -> tuple[NDArray[np.float32], NDArray[np.bool_]]:
+    """Resize to a square and scale RGB to [0, 1]. Never interpolate mask labels."""
+    if size <= 0:
+        raise ValueError("Image size must be positive")
+    rgb, mask = load_sample(sample)
+    shape = (size, size)
+    resized = Image.fromarray(rgb).resize(shape, Image.Resampling.BILINEAR)
+    labels = Image.fromarray(mask).resize(shape, Image.Resampling.NEAREST)
+    return np.asarray(resized, dtype=np.float32) / 255, np.asarray(labels)
