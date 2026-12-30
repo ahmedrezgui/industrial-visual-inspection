@@ -1,0 +1,17 @@
+**
+!README.md
+!pyproject.toml
+!uv.lock
+!src/industrial_inspection/*.py
+!scripts/demo.py
+!configs/baseline.toml
+!docs/results/*.json
+!dashboard/package*.json
+!dashboard/index.html
+!dashboard/vite.config.ts
+!dashboard/tsconfig.json
+!dashboard/src/*.ts
+!dashboard/src/*.tsx
+!dashboard/src/*.css
+!dashboard/public/*.svg
+!deploy/nginx.conf
