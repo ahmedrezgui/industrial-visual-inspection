@@ -51,9 +51,17 @@ def load_sample(sample: Sample) -> tuple[NDArray[np.uint8], NDArray[np.bool_]]:
 
 def prepare_sample(sample: Sample, size: int) -> tuple[NDArray[np.float32], NDArray[np.bool_]]:
     """Resize to a square and scale RGB to [0, 1]. Never interpolate mask labels."""
+    return resize_pair(*load_sample(sample), size)
+
+
+def resize_pair(
+    rgb: NDArray[np.uint8], mask: NDArray[np.bool_], size: int
+) -> tuple[NDArray[np.float32], NDArray[np.bool_]]:
+    """Apply the same geometry to a decoded image and its annotation."""
     if size <= 0:
         raise ValueError("Image size must be positive")
-    rgb, mask = load_sample(sample)
+    if rgb.shape[:2] != mask.shape:
+        raise ValueError("Image and mask dimensions differ")
     shape = (size, size)
     resized = Image.fromarray(rgb).resize(shape, Image.Resampling.BILINEAR)
     labels = Image.fromarray(mask).resize(shape, Image.Resampling.NEAREST)

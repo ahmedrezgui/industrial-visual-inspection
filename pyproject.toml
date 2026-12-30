@@ -16,6 +16,7 @@ dependencies = [
 
 [project.scripts]
 inspect-data = "industrial_inspection.audit:main"
+inspect-baseline = "industrial_inspection.cli:main"
 
 [build-system]
 requires = ["uv_build==0.14.0"]
