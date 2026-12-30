@@ -2,11 +2,11 @@
 
 [![Quality checks](https://github.com/ahmedrezgui/industrial-visual-inspection/actions/workflows/ci.yml/badge.svg)](https://github.com/ahmedrezgui/industrial-visual-inspection/actions/workflows/ci.yml)
 
-**Axial** is a computer vision project for detecting unusual industrial products and locating defects using defect-free training images. It includes two CPU anomaly detectors, a reproducible MVTec AD pipeline and a React image viewer with live API health.
+**Axial** is a computer vision project for detecting unusual industrial products and locating defects using defect-free training images. It includes two CPU anomaly detectors, a reproducible MVTec AD pipeline and an interactive React inspection dashboard.
 
 **MVTec AD** — PatchCore detected 63/63 defective bottles and 41/57 defective grids. Four good grids triggered alarms. [See the comparison and failure cases](docs/patchcore.md).
 
-The CLI runs inference and generates heatmaps, masks and overlays. The dashboard currently provides local previews and service status only.
+[Run a synthetic flange inspection](docs/api.md) with FastAPI and React. Compare the original, anomaly map, binary mask and overlay. The CLI also handles batches.
 
 ![Axial inspection workspace showing the image viewer, empty inspection results and a live API connection](docs/workspace.png)
 
@@ -29,7 +29,7 @@ npm ci --engine-strict
 npm run dev -- --host 127.0.0.1
 ```
 
-Open [Axial](http://127.0.0.1:5173). Drop one JPEG or PNG up to 10 MiB into the viewer or use **Browse files**. Review its dimensions, toggle the grid, or open full screen in a supported browser. The browser releases the preview when you remove or replace it. No image is uploaded or saved by the service.
+Open [Axial](http://127.0.0.1:5173). Drop one JPEG or PNG up to 10 MiB into the viewer or use **Browse files**. Review its dimensions, toggle the grid, or open full screen in a supported browser. The browser releases the preview when you remove or replace it. Only **Run inspection** sends an image to the service. Configure a detector using the [API guide](docs/api.md).
 
 Select **API online** to check the version and environment. If the API is unavailable, you can still preview images and retry the connection.
 
@@ -77,6 +77,6 @@ The [spatial reference](docs/baseline.md) and [PatchCore variant](docs/patchcore
 
 ## Limitations
 
-Grid misses and false positives make this prototype unsuitable for automated product acceptance. The service has no inference or storage endpoints. Inspection history and production deployment are unavailable.
+Grid misses and false positives make this prototype unsuitable for automated product acceptance. Inspection history and production deployment are unavailable.
 
 The dashboard uses [Inter](https://rsms.me/inter/) via Fontsource and [Lucide](https://lucide.dev/) icons.
