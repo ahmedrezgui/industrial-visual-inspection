@@ -1,6 +1,11 @@
 repos:
   - repo: local
     hooks:
+      - id: notebook-source
+        name: Check notebooks for saved results
+        entry: python scripts/check_notebooks.py
+        language: system
+        files: '\.ipynb$'
       - id: ruff-check
         name: Lint Python
         entry: ruff check
