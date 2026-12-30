@@ -5,7 +5,8 @@ import os
 from pathlib import Path
 
 from industrial_inspection.experiment import AuditedDataset
-from industrial_inspection.fitting import fit_all
+from industrial_inspection.fitting import Model, fit_all
+from industrial_inspection.prediction import predict_file
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -16,8 +17,15 @@ def main(argv: list[str] | None = None) -> None:
     train.add_argument("--manifest", type=Path, default=Path("reports/generated/manifest.json"))
     train.add_argument("--config", type=Path, default=Path("configs/baseline.toml"))
     train.add_argument("--output", type=Path, required=True, help="New model directory")
+    predict = commands.add_parser("predict", help="Score one unlabeled PNG")
+    predict.add_argument("--model", type=Path, required=True)
+    predict.add_argument("--image", type=Path, required=True)
+    predict.add_argument("--output", type=Path, required=True, help="New prediction directory")
     args = parser.parse_args(argv)
     try:
-        fit_all(AuditedDataset(args.root, args.manifest), args.config, args.output)
+        if args.command == "predict":
+            predict_file(Model.load(args.model), args.image, args.output)
+        else:
+            fit_all(AuditedDataset(args.root, args.manifest), args.config, args.output)
     except (OSError, ValueError) as exc:
         parser.error(str(exc))

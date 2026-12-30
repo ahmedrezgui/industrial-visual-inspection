@@ -24,19 +24,23 @@ def _read_png(path: Path) -> Image.Image:
         raise ValueError(f"Cannot read PNG {path}: {exc}") from exc
 
 
+def read_rgb(path: Path) -> NDArray[np.uint8]:
+    image = _read_png(path)
+    if image.mode not in {"RGB", "L"}:
+        raise ValueError(f"Unsupported image mode {image.mode}: {path}")
+    return np.asarray(image.convert("RGB"))
+
+
 def load_sample(sample: Sample) -> tuple[NDArray[np.uint8], NDArray[np.bool_]]:
     """Return RGB uint8 (H, W, 3) and a boolean (H, W) mask at original resolution."""
-    image = _read_png(sample.image)
-    if image.mode not in {"RGB", "L"}:
-        raise ValueError(f"Unsupported image mode {image.mode}: {sample.image}")
-    rgb = np.asarray(image.convert("RGB"))
+    rgb = read_rgb(sample.image)
     if sample.anomalous != (sample.mask is not None):
         raise ValueError(f"Inconsistent label and mask: {sample.image}")
     if sample.mask is None:
         return rgb, np.zeros(rgb.shape[:2], dtype=bool)
 
     annotation = _read_png(sample.mask)
-    if annotation.size != image.size:
+    if annotation.size != (rgb.shape[1], rgb.shape[0]):
         raise ValueError(f"Mask dimensions differ from {sample.image}: {sample.mask}")
     if annotation.mode not in {"1", "L"}:
         raise ValueError(f"Expected a grayscale mask: {sample.mask}")
@@ -54,15 +58,19 @@ def prepare_sample(sample: Sample, size: int) -> tuple[NDArray[np.float32], NDAr
     return resize_pair(*load_sample(sample), size)
 
 
+def resize_rgb(rgb: NDArray[np.uint8], size: int) -> NDArray[np.float32]:
+    if size <= 0:
+        raise ValueError("Image size must be positive")
+    resized = Image.fromarray(rgb).resize((size, size), Image.Resampling.BILINEAR)
+    return np.asarray(resized, dtype=np.float32) / 255
+
+
 def resize_pair(
     rgb: NDArray[np.uint8], mask: NDArray[np.bool_], size: int
 ) -> tuple[NDArray[np.float32], NDArray[np.bool_]]:
     """Apply the same geometry to a decoded image and its annotation."""
-    if size <= 0:
-        raise ValueError("Image size must be positive")
     if rgb.shape[:2] != mask.shape:
         raise ValueError("Image and mask dimensions differ")
-    shape = (size, size)
-    resized = Image.fromarray(rgb).resize(shape, Image.Resampling.BILINEAR)
-    labels = Image.fromarray(mask).resize(shape, Image.Resampling.NEAREST)
-    return np.asarray(resized, dtype=np.float32) / 255, np.asarray(labels)
+    resized = resize_rgb(rgb, size)
+    labels = Image.fromarray(mask).resize((size, size), Image.Resampling.NEAREST)
+    return resized, np.asarray(labels)
