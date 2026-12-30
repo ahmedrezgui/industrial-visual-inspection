@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 195" fill="none" stroke="#7bbaff" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="steel">
+      <stop stop-color="#164379"/><stop offset=".28" stop-color="#305e92"/>
+      <stop offset=".63" stop-color="#14325c"/><stop offset="1" stop-color="#2b6096"/>
+    </linearGradient>
+    <linearGradient id="face" x2=".35" y2="1">
+      <stop stop-color="#285282"/><stop offset="1" stop-color="#153763"/>
+    </linearGradient>
+    <g id="hole">
+      <ellipse rx="8.5" ry="4.8" fill="#0b213e"/>
+      <path d="M-7 2.6Q0-2 7 2.6" opacity=".65"/>
+    </g>
+    <path id="cross" d="M-5 0H5M0-5V5"/>
+  </defs>
+  <g stroke="#548fd6" stroke-width=".9">
+    <path d="M17 116 269 15M51 15 303 116M17 84 269 185M51 185 303 84M160 4V191" stroke-dasharray="5 4"/>
+    <path d="M23 66 160 11 297 66V135L160 190 23 135Z" opacity=".4"/>
+    <use href="#cross" x="23" y="66"/><use href="#cross" x="297" y="66"/>
+    <use href="#cross" x="23" y="135"/><use href="#cross" x="297" y="135"/>
+  </g>
+  <ellipse cx="160" cy="120" rx="111" ry="55" stroke-dasharray="3 5" opacity=".5"/>
+  <path d="M59 94v20a101 50 0 0 0 202 0V94" fill="url(#steel)"/>
+  <path d="M59 110a101 50 0 0 0 202 0" opacity=".65"/>
+  <ellipse cx="160" cy="94" rx="101" ry="50" fill="url(#face)" stroke="#a4d9ff" stroke-width="1.6"/>
+  <ellipse cx="160" cy="94" rx="97" ry="47" opacity=".75"/>
+  <ellipse cx="160" cy="94" rx="80" ry="39" stroke-dasharray="5 4" opacity=".65"/>
+  <use href="#hole" x="80" y="94"/><use href="#hole" x="240" y="94"/>
+  <use href="#hole" x="103" y="121"/><use href="#hole" x="217" y="121"/>
+  <use href="#hole" x="103" y="67"/><use href="#hole" x="217" y="67"/>
+  <use href="#hole" x="160" y="133"/>
+  <path d="M100 58v34a60 30 0 0 0 120 0V58" fill="url(#steel)"/>
+  <path d="M100 87a60 30 0 0 0 120 0M100 62a60 30 0 0 0 120 0" opacity=".7"/>
+  <ellipse cx="160" cy="58" rx="60" ry="30" fill="url(#face)" stroke="#b0ddff" stroke-width="1.5"/>
+  <ellipse cx="160" cy="58" rx="54" ry="26.5" opacity=".65"/>
+  <ellipse cx="160" cy="58" rx="39" ry="19.5" fill="#0d2442" stroke="#acdfff" stroke-width="1.5"/>
+  <path d="M124 65a39 20 0 0 1 72 0M129 70a39 20 0 0 1 62 0" opacity=".6"/>
+  <path d="M160 6v180M29 94h262" stroke-dasharray="7 5" opacity=".4"/>
+  <g stroke="#cae8ff">
+    <path d="M56 94h6m-3-3v6M258 94h6m-3-3v6M158 28h4m-2-2v4M157 164h6m-3-3v6"/>
+  </g>
+</svg>

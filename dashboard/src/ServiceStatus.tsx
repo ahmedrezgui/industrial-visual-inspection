@@ -51,7 +51,7 @@ export function ServiceStatus() {
 
   return (
     <>
-      <button onClick={() => dialog.current?.showModal()}
+      <button aria-label={state.status} aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}
         className="flex items-center gap-2.5 rounded-lg px-2 py-2 text-xs font-medium hover:bg-slate-100 sm:text-sm">
         <span className={`size-2 rounded-full ${colors[state.status]}`} />
         <span role="status">{state.status}</span>
