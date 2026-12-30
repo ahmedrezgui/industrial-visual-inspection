@@ -23,6 +23,15 @@ The catalog lists IDs, artifact digests, resolution and thresholds. Send the raw
 
 Failures include a numeric `status` and a `message`. Check for an empty body (400), unknown detector (404), oversized request (413), unsupported MIME type (415), invalid image (422) and busy or unloaded service (503). A worker admits one inspection at a time. Health describes the process independently of model availability.
 
+## History and analytics
+
+The API writes successful decisions to SQLite at `artifacts/inspections.sqlite3`. Override `INSPECTION_DATABASE` to isolate a demo or use a separate local volume. Each run creates a new event, including repeated inspections of the same image. Records persist until the operator removes the database with the service stopped. There is no automatic expiry. Timestamps are UTC and the dashboard displays local time.
+
+- `GET /api/v1/history?limit=20&offset=0` returns newest decisions and summary counts over the entire filtered selection. Set `model` to an identity from the returned detectors list, including its artifact digest. Optionally set `alarm=true` or `alarm=false`. Limit is 1–100.
+- `GET /api/v1/history.csv` exports up to 10,000 rows using the same model and alarm filters. Keep exports private.
+- The alarm rate is the share of inspected images above their respective image thresholds. Distribution bins end at 0.5, 1 and 1.5 times the threshold, with equality in the lower bin. No ground truth is collected. An alarm rate cannot estimate recall or confirmed scrap rate.
+- **Models** reads the published MVTec AD summaries bundled at dashboard build time. Those results are independent of the installed artifacts and live history.
+
 ## Load your own models
 
 Point the directory at trusted fitted NPZ archives, one per method and category, optionally in subdirectories. Keep prediction outputs separate. Omit this setting for preview only. Configured directories must contain valid models. Restart after changes. For [PatchCore](patchcore.md), also set `INSPECTION_WEIGHTS` to the verified checkpoint path and add `--extra patchcore` to the uv invocation before `uvicorn`. The extractor is shared across categories.

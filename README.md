@@ -77,6 +77,6 @@ The [spatial reference](docs/baseline.md) and [PatchCore variant](docs/patchcore
 
 ## Limitations
 
-Grid misses and false positives make this prototype unsuitable for automated product acceptance. Inspection history and production deployment are unavailable.
+Grid misses and false positives make this prototype unsuitable for automated product acceptance. The dashboard shows saved metadata and model alarms. Confirmation of actual defects requires independent review.
 
 The dashboard uses [Inter](https://rsms.me/inter/) via Fontsource and [Lucide](https://lucide.dev/) icons.

@@ -34,6 +34,8 @@ try {
   await page.getByRole('link', { name: 'Export CSV' }).waitFor()
   await page.getByRole('link', { name: 'Analytics' }).click()
   await page.getByText('Alarm rate').waitFor()
+  await page.getByRole('link', { name: 'Models' }).click()
+  await page.getByText(/41 of 57 defects/).waitFor()
   assert.deepEqual(errors, [])
   globalThis.console.log('Verified synthetic inspection in Chrome')
 } finally {
