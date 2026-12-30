@@ -26,6 +26,21 @@ def test_predict_unlabeled_png(dataset: Path, manifest: Path, tmp_path: Path) ->
             str(output),
         ]
     )
+    batch = tmp_path / "batch"
+    main(
+        [
+            "predict",
+            "--model",
+            str(models / "part.npz"),
+            "--image",
+            str(image),
+            str(image),
+            "--output",
+            str(batch),
+        ]
+    )
+    for index in ("0001", "0002"):
+        assert (batch / index / "result.json").read_bytes() == (output / "result.json").read_bytes()
     result = json.loads((output / "result.json").read_text())
     assert result["category"] == "part"
     assert result["anomalous"] and result["score"] > result["thresholds"]["image"]

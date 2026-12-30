@@ -36,9 +36,9 @@ def _run(argv: list[str] | None, advanced: bool) -> None:
         default=Path("configs/patchcore.toml" if advanced else "configs/baseline.toml"),
     )
     train.add_argument("--output", type=Path, required=True, help="New model directory")
-    predict = commands.add_parser("predict", help="Score one unlabeled PNG")
+    predict = commands.add_parser("predict", help="Score one or more unlabeled PNGs")
     predict.add_argument("--model", type=Path, required=True)
-    predict.add_argument("--image", type=Path, required=True)
+    predict.add_argument("--image", type=Path, nargs="+", required=True)
     predict.add_argument("--output", type=Path, required=True, help="New prediction directory")
     if advanced:
         for command in (train, test, predict):
@@ -51,7 +51,13 @@ def _run(argv: list[str] | None, advanced: bool) -> None:
     try:
         extract = load_extractor(args.weights) if advanced else None
         if args.command == "predict":
-            predict_file(Model.load(args.model, extract), args.image, args.output)
+            model = Model.load(args.model, extract)
+            if len(args.image) == 1:
+                predict_file(model, args.image[0], args.output)
+            else:
+                args.output.mkdir(parents=True, exist_ok=False)
+                for index, path in enumerate(args.image, 1):
+                    predict_file(model, path, args.output / f"{index:04d}")
         elif args.command == "evaluate":
             from industrial_inspection.evaluation import evaluate
 
