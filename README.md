@@ -2,9 +2,9 @@
 
 [![Quality checks](https://github.com/ahmedrezgui/industrial-visual-inspection/actions/workflows/ci.yml/badge.svg)](https://github.com/ahmedrezgui/industrial-visual-inspection/actions/workflows/ci.yml)
 
-**Axial** is a computer vision project for detecting unusual industrial products and locating defects using defect-free training images. It includes a CPU anomaly detector, a reproducible MVTec AD pipeline and a React image viewer with live API health.
+**Axial** is a computer vision project for detecting unusual industrial products and locating defects using defect-free training images. It includes two CPU anomaly detectors, a reproducible MVTec AD pipeline and a React image viewer with live API health.
 
-**Offline baseline** — A spatial RGB reference detected 51 of 63 defective bottles but only 2 of 57 defective grids. Both grid alarms missed the annotated regions. [Read the evaluation and error analysis](docs/baseline.md).
+**MVTec AD** — PatchCore detected 63/63 defective bottles and 41/57 defective grids. Four good grids triggered alarms. [See the comparison and failure cases](docs/patchcore.md).
 
 The CLI runs inference and generates heatmaps, masks and overlays. The dashboard currently provides local previews and service status only.
 
@@ -66,15 +66,17 @@ The audit checks image and mask integrity, detects exact pixel duplicates across
 
 ## MVTec AD test results
 
-| Category | Image AUROC | Image AP | Recall | Pixel AUROC | Pixel AP |
+| Category / method | Image AUROC | Image AP | Recall | Pixel AUROC | Pixel AP |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Bottle | 0.9762 | 0.9925 | 0.8095 | 0.9031 | 0.5155 |
-| Grid | 0.7009 | 0.8712 | 0.0351 | 0.6389 | 0.0109 |
+| Bottle / RGB | 0.9762 | 0.9925 | 0.8095 | 0.9031 | 0.5155 |
+| Bottle / PatchCore | 1.0000 | 1.0000 | 1.0000 | 0.9824 | 0.7029 |
+| Grid / RGB | 0.7009 | 0.8712 | 0.0351 | 0.6389 | 0.0109 |
+| Grid / PatchCore | 0.8296 | 0.9417 | 0.7193 | 0.9658 | 0.2771 |
 
-Each model learned a per-pixel reference from normal training images. Thresholds came from a separate normal holdout. The test set contains 161 images across two categories. Pixel metrics use 256 × 256 maps. See [single-image inference and run conditions](docs/baseline.md) and [recorded results](docs/results/spatial-rgb-v1.json).
+The [spatial reference](docs/baseline.md) and [PatchCore variant](docs/patchcore.md) use the same normal training split, normal calibration holdout and 161 test images. Pixel metrics use 256 × 256 maps. Review the recorded [baseline](docs/results/spatial-rgb-v1.json) and [PatchCore](docs/results/patchcore-r18-v1.json) reports.
 
 ## Limitations
 
-The detector assumes consistent alignment and performs poorly on variable textures. It is unsuitable for automated product acceptance. The service has no inference or storage endpoints. Inspection history and production deployment are unavailable.
+Grid misses and false positives make this prototype unsuitable for automated product acceptance. The service has no inference or storage endpoints. Inspection history and production deployment are unavailable.
 
 The dashboard uses [Inter](https://rsms.me/inter/) via Fontsource and [Lucide](https://lucide.dev/) icons.

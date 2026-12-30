@@ -1,0 +1,217 @@
+{
+  "split": "test",
+  "runtime": {
+    "python": "3.12.8",
+    "os": "Windows 11",
+    "cpu": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+    "device": "cpu",
+    "industrial-inspection": "0.1.0",
+    "numpy": "2.6.0",
+    "pillow": "13.0.0",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.10.0",
+    "torch": "2.10.0+cpu",
+    "torchvision": "0.25.0+cpu",
+    "threads": "2",
+    "git": "309c20a01a6708eb400045b5e6eae949151d5be5"
+  },
+  "categories": {
+    "bottle": {
+      "model": {
+        "method": "patchcore-r18-v1",
+        "category": "bottle",
+        "dataset": {
+          "categories": [
+            "bottle",
+            "grid"
+          ],
+          "validation_fraction": 0.2,
+          "seed": 42
+        },
+        "manifest_sha256": "275f463784fa64be25fba4a98c385c9383385d18b8d8c4a0e5b73dff9da0ccde",
+        "config": {
+          "size": 256,
+          "top_fraction": 0.005,
+          "image_quantile": 0.95,
+          "pixel_quantile": 0.999,
+          "seed": 42,
+          "candidates_per_image": 128,
+          "bank_size": 2048,
+          "projection_dim": 64,
+          "smoothing_sigma": 4.0
+        },
+        "weights_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+        "thresholds": {
+          "image": 0.5347326568714003,
+          "pixel": 0.48271769285202026
+        },
+        "train_count": 167,
+        "validation_count": 42,
+        "validation_alarms": 2,
+        "runtime": {
+          "python": "3.12.8",
+          "os": "Windows 11",
+          "cpu": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+          "device": "cpu",
+          "industrial-inspection": "0.1.0",
+          "numpy": "2.6.0",
+          "pillow": "13.0.0",
+          "scipy": "1.18.1",
+          "scikit-learn": "1.10.0",
+          "torch": "2.10.0+cpu",
+          "torchvision": "0.25.0+cpu",
+          "threads": "2",
+          "git": "309c20a01a6708eb400045b5e6eae949151d5be5"
+        }
+      },
+      "artifact_bytes": 2480125,
+      "artifact_sha256": "d66b2910086aedd16223e48923a7526987728fcf5d2da0d43f630bc1a581d754",
+      "image": {
+        "auroc": 1.0,
+        "ap": 0.9999999999999998,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "iou": 1.0,
+        "tp": 63,
+        "fp": 0,
+        "tn": 20,
+        "fn": 0
+      },
+      "pixel": {
+        "auroc": 0.9823573217686113,
+        "ap": 0.7028689109328252,
+        "precision": 0.4498664210988572,
+        "recall": 0.9742894040409181,
+        "f1": 0.6155226549979653,
+        "iou": 0.44458846309042405,
+        "tp": 306301,
+        "fp": 374570,
+        "tn": 4750534,
+        "fn": 8083
+      },
+      "score_only_ms": {
+        "median": 92.3306,
+        "p95": 147.09788
+      },
+      "by_defect": {
+        "broken_large": {
+          "tp": 20
+        },
+        "broken_small": {
+          "tp": 22
+        },
+        "contamination": {
+          "tp": 21
+        },
+        "good": {
+          "tn": 20
+        }
+      }
+    },
+    "grid": {
+      "model": {
+        "method": "patchcore-r18-v1",
+        "category": "grid",
+        "dataset": {
+          "categories": [
+            "bottle",
+            "grid"
+          ],
+          "validation_fraction": 0.2,
+          "seed": 42
+        },
+        "manifest_sha256": "275f463784fa64be25fba4a98c385c9383385d18b8d8c4a0e5b73dff9da0ccde",
+        "config": {
+          "size": 256,
+          "top_fraction": 0.005,
+          "image_quantile": 0.95,
+          "pixel_quantile": 0.999,
+          "seed": 42,
+          "candidates_per_image": 128,
+          "bank_size": 2048,
+          "projection_dim": 64,
+          "smoothing_sigma": 4.0
+        },
+        "weights_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+        "thresholds": {
+          "image": 0.5558330078677434,
+          "pixel": 0.5386691689491272
+        },
+        "train_count": 211,
+        "validation_count": 53,
+        "validation_alarms": 2,
+        "runtime": {
+          "python": "3.12.8",
+          "os": "Windows 11",
+          "cpu": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+          "device": "cpu",
+          "industrial-inspection": "0.1.0",
+          "numpy": "2.6.0",
+          "pillow": "13.0.0",
+          "scipy": "1.18.1",
+          "scikit-learn": "1.10.0",
+          "torch": "2.10.0+cpu",
+          "torchvision": "0.25.0+cpu",
+          "threads": "2",
+          "git": "309c20a01a6708eb400045b5e6eae949151d5be5"
+        }
+      },
+      "artifact_bytes": 2360921,
+      "artifact_sha256": "9e238dd04f60a0409c852b5baf4d5a863dbf81af54afb5fe16c2f6735bb87754",
+      "image": {
+        "auroc": 0.8295739348370929,
+        "ap": 0.9417074058189485,
+        "precision": 0.9111111111111111,
+        "recall": 0.7192982456140351,
+        "f1": 0.803921568627451,
+        "iou": 0.6721311475409836,
+        "tp": 41,
+        "fp": 4,
+        "tn": 17,
+        "fn": 16
+      },
+      "pixel": {
+        "auroc": 0.965841122757867,
+        "ap": 0.27708784464697145,
+        "precision": 0.27020937155638886,
+        "recall": 0.46489713913806274,
+        "f1": 0.3417724152277928,
+        "iou": 0.2061070617606102,
+        "tp": 16429,
+        "fp": 44372,
+        "tn": 5032097,
+        "fn": 18910
+      },
+      "score_only_ms": {
+        "median": 79.82679999999999,
+        "p95": 113.67150999999996
+      },
+      "by_defect": {
+        "bent": {
+          "fn": 5,
+          "tp": 7
+        },
+        "broken": {
+          "tp": 12
+        },
+        "glue": {
+          "tp": 5,
+          "fn": 6
+        },
+        "good": {
+          "tn": 17,
+          "fp": 4
+        },
+        "metal_contamination": {
+          "tp": 8,
+          "fn": 3
+        },
+        "thread": {
+          "tp": 9,
+          "fn": 2
+        }
+      }
+    }
+  }
+}
