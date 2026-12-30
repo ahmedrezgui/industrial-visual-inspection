@@ -11,12 +11,19 @@ import numpy as np
 from industrial_inspection.experiment import AuditedDataset, runtime
 from industrial_inspection.fitting import Model
 from industrial_inspection.metrics import binary_metrics
+from industrial_inspection.patchcore import Extractor
 from industrial_inspection.prediction import decision_record
 from industrial_inspection.visualization import comparison
 
 
-def evaluate_category(dataset: AuditedDataset, path: Path, category: str, output: Path) -> dict:
-    model = Model.load(path)
+def evaluate_category(
+    dataset: AuditedDataset,
+    path: Path,
+    category: str,
+    output: Path,
+    extract: Extractor | None = None,
+) -> dict:
+    model = Model.load(path, extract)
     meta = model.metadata
     if meta.category != category or meta.manifest_sha256 != dataset.digest:
         raise ValueError(f"Model category or manifest mismatch: {category}")
@@ -78,13 +85,15 @@ def evaluate_category(dataset: AuditedDataset, path: Path, category: str, output
     }
 
 
-def evaluate(dataset: AuditedDataset, models: Path, output: Path) -> None:
+def evaluate(
+    dataset: AuditedDataset, models: Path, output: Path, extract: Extractor | None = None
+) -> None:
     """Write one report after every selected category has succeeded."""
     output.mkdir(parents=True, exist_ok=False)
     categories = {}
     for category in dataset.config.categories:
         path = models / f"{category}.npz"
-        result = evaluate_category(dataset, path, category, output / category)
+        result = evaluate_category(dataset, path, category, output / category, extract)
         categories[category] = result
         print(category, json.dumps({"image": result["image"], "pixel": result["pixel"]}))
     report = {"split": "test", "runtime": runtime(), "categories": categories}

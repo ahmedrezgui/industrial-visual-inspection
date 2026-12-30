@@ -11,6 +11,7 @@ from scipy.ndimage import gaussian_filter
 
 from industrial_inspection.scoring import FloatArray, Scores, ScoringConfig, aggregate, check_image
 
+WEIGHTS_SHA256 = "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec"
 Extractor = Callable[[FloatArray], FloatArray]
 CHANNELS = 128 + 256
 STRIDE = 8

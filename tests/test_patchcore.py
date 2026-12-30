@@ -58,6 +58,28 @@ def test_unseen_patch_is_localized_and_known_patch_can_move() -> None:
     assert scores.heatmap[0, -1] > scores.heatmap[-1, 0]
 
 
+def test_reload_bank(dataset: Path, manifest: Path, tmp_path: Path) -> None:
+    from industrial_inspection.experiment import AuditedDataset
+    from industrial_inspection.fitting import Model, fit
+
+    def features(x: np.ndarray) -> np.ndarray:
+        return np.repeat(x[::8, ::8, :1], CHANNELS, axis=-1)
+
+    data = AuditedDataset(dataset, manifest)
+    model = fit(data, "part", config(), features)
+    path = tmp_path / "bank.npz"
+    model.save(path)
+    with pytest.raises(ValueError, match="extractor"):
+        Model.load(path)
+    restored = Model.load(path, features)
+    assert restored.metadata == model.metadata
+    assert restored.metadata.method == "patchcore-r18-v1"
+    for _, image, _ in data.frames("part", "test", 32):
+        np.testing.assert_array_equal(
+            model.reference.score(image).heatmap, restored.reference.score(image).heatmap
+        )
+
+
 def test_invalid_grid_and_bank() -> None:
     with pytest.raises(ValidationError):
         config(candidates_per_image=17)

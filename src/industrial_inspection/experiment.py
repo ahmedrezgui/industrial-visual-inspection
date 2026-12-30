@@ -3,6 +3,7 @@
 import hashlib
 import platform
 import subprocess
+import sys
 from collections.abc import Iterator
 from importlib.metadata import version
 from pathlib import Path
@@ -79,6 +80,14 @@ def runtime() -> dict[str, str]:
     }
     for package in ("industrial-inspection", "numpy", "pillow", "scipy", "scikit-learn"):
         info[package] = version(package)
+    if "torchvision" in sys.modules:
+        import torch
+
+        info.update(
+            torch=version("torch"),
+            torchvision=version("torchvision"),
+            threads=str(torch.get_num_threads()),
+        )
     try:
         revision = subprocess.check_output(
             ["git", "rev-parse", "HEAD"], text=True, stderr=subprocess.DEVNULL

@@ -12,6 +12,7 @@ dependencies = [
     "pydantic-settings>=2.10,<3",
     "scikit-learn>=1.7,<2",
     "scipy>=1.16,<2",
+    "threadpoolctl>=3.5,<4",
     "uvicorn>=0.35,<1",
 ]
 
@@ -28,6 +29,7 @@ torch = { index = "pytorch-cpu" }
 torchvision = { index = "pytorch-cpu" }
 
 [project.scripts]
+inspect-patchcore = "industrial_inspection.cli:patch_main"
 inspect-data = "industrial_inspection.audit:main"
 inspect-baseline = "industrial_inspection.cli:main"
 

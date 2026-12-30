@@ -12,7 +12,7 @@ from torch.nn import functional as F
 from torchvision.models import resnet18
 from torchvision.models.resnet import ResNet
 
-WEIGHTS_SHA256 = "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec"
+from industrial_inspection.patchcore import WEIGHTS_SHA256
 
 
 class ResNet18Patches:
