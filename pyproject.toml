@@ -17,7 +17,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-patchcore = ["torch==2.10.0", "torchvision==0.25.0"]
+patchcore = ["psutil>=7,<9", "torch==2.10.0", "torchvision==0.25.0"]
 
 [[tool.uv.index]]
 name = "pytorch-cpu"
@@ -29,6 +29,7 @@ torch = { index = "pytorch-cpu" }
 torchvision = { index = "pytorch-cpu" }
 
 [project.scripts]
+inspect-benchmark = "industrial_inspection.benchmark:main"
 inspect-compare = "industrial_inspection.comparison:main"
 inspect-patchcore = "industrial_inspection.cli:patch_main"
 inspect-data = "industrial_inspection.audit:main"

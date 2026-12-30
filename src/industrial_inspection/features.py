@@ -1,6 +1,7 @@
 """Frozen multiscale patch descriptors for the CPU PatchCore variant."""
 
 import hashlib
+from copy import deepcopy
 from io import BytesIO
 from pathlib import Path
 
@@ -44,6 +45,13 @@ class ResNet18Patches:
         net = resnet18(weights=None)
         net.load_state_dict(torch.load(BytesIO(contents), map_location="cpu", weights_only=True))
         return cls(net)
+
+    def channels_last(self) -> "ResNet18Patches":
+        """Copy only the frozen backbone, preserving the reference for paired checks."""
+        optimized = deepcopy(self)
+        for stage in (optimized.fine, optimized.coarse):
+            stage.to(memory_format=torch.channels_last)
+        return optimized
 
     @torch.inference_mode()
     def __call__(self, rgb: NDArray[np.float32]) -> NDArray[np.float32]:
