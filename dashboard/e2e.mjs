@@ -28,6 +28,12 @@ try {
   assert(await page.evaluate(() => globalThis.document.documentElement.scrollWidth <= globalThis.innerWidth))
   await button('Remove image').click()
   await button('Browse files').waitFor()
+  await page.getByRole('link', { name: 'History' }).click()
+  await page.getByLabel('Filter decision').selectOption('true')
+  await page.getByRole('cell', { name: 'Alarm' }).first().waitFor()
+  await page.getByRole('link', { name: 'Export CSV' }).waitFor()
+  await page.getByRole('link', { name: 'Analytics' }).click()
+  await page.getByText('Alarm rate').waitFor()
   assert.deepEqual(errors, [])
   globalThis.console.log('Verified synthetic inspection in Chrome')
 } finally {
